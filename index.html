@@ -1,11 +1,11 @@
 <!DOCTYPE html><html lang="en"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ladla Wallet</title>
+  <title>TikTok</title>
   <meta name="theme-color" content="#FFFFFF">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="TikTok ">
+  <meta name="apple-mobile-web-app-title" content="TikTok">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
   <link rel="apple-touch-icon" href="./icon.svg">
@@ -166,6 +166,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       vertical-align: middle;
     }
     [hidden] { display: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
 <body class="bg-light-surface-container-lowest text-light-on-surface font-body antialiased m-0 p-0">
@@ -173,6 +175,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     <!-- Hidden File Input for Profile Photo Upload -->
     <input id="photo-upload-input" type="file" accept="image/*" hidden>
+    <!-- Hidden File Input for Profile Video Grid Upload -->
+    <input id="video-upload-input" type="file" accept="video/*,image/*" multiple hidden>
 
     <!-- ========================================================= -->
     <!-- VIEW 1: MAIN PROFILE VIEW                                 -->
@@ -236,7 +240,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <button id="avatar-upload-trigger" type="button" aria-label="Upload profile photo" class="relative flex flex-col items-center shrink-0 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
             <span class="relative z-10 -mb-2 whitespace-nowrap rounded-full bg-light-surface-container border border-light-outline-variant px-gutter-sm py-0.5 font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">What&#39;s up?</span>
             <div class="relative w-20 h-20 rounded-full overflow-hidden border border-light-outline-variant bg-light-surface-container">
-              <img id="profile-avatar-img" src="https://lh3.googleusercontent.com/aida/ALJJyrDQDmrcwtSGUNxaXSDUAHT2MjrwXoTzhDGQvyWSpBNM9DZfM1NDFd8CJdWQQpb7CvbN2Jsbsoj9CzumphzY5cdcCrBDlh8fV4k409AUHNxDyqrGkTDYLqlSloCAd230KV9YyptDXRvbPOlB4t5Jdclu-d7zROGoQOVX1nnsttfT_MBY36hzn4jntuvWqT7DmzsVSdtFkAhChpqXz1ku-Hg65WvPR7AZRrtPkHy2RNmVWQiod5vk" alt="Profile avatar" class="w-full h-full object-cover" data-stitch-original-src="8696076de70c0206===../../images/host_avatar.jpg">
+              <img id="profile-avatar-img" src="https://lh3.googleusercontent.com/aida/ALJJyrAnO0wBe_E2Tqehiz-xaj5tN01Fd2P7Fg_AOmtZQuk0IC-OH6P9tSChL4ozJBwEMS7XE2cIN625pwD1xIgRDpUdiMpr0utsAJA12-LE-N6hkuERf5vlRyRchGGxUgmbesKYcCFd6bv8U3qwvJgdzw-E17j01U_9vtMafO7LAa7bw1wso6ejTcbW2bRBCQvtA_zc4tMK9cTPcMM9IK6Rd3_n-_8qql5jrxHWw2AwxccFJXwVau3r" alt="Profile avatar" class="w-full h-full object-cover" data-stitch-original-src="d713fe4e73f5df7e===../../images/host_avatar.jpg">
             </div>
             <span class="absolute bottom-0 right-0 z-10 w-6 h-6 rounded-full bg-brand-cyan text-dark-on-secondary border-2 border-light-surface-container-lowest flex items-center justify-center">
               <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
@@ -271,24 +275,37 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </button>
         </nav>
 
-        <!-- Expired Stories Notice -->
-        <div class="flex items-center justify-between gap-gutter-sm px-page-margin py-gutter-sm border-b border-light-outline-variant/60">
-          <div class="flex items-center gap-gutter-xs text-light-on-surface">
-            <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">add_a_photo</span>
-            <span class="font-body text-body-sm" data-design-text-token="body-sm">View expired Stories in &#34;Your private videos&#34;</span>
+        <!-- 3-Column TikTok Video Grid -->
+        <section aria-label="Profile videos" id="profile-video-grid" class="grid grid-cols-3 gap-0.5 pt-0.5 pb-gutter-sm">
+          <div class="video-tile relative aspect-[3/4] bg-dark-surface overflow-hidden cursor-pointer" data-views="4,283">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBXieCGckkpXWYNEmXAjCKusEzAgFpGIv8OqLl2y1UR4jLUe1tss_RGaOTecMVRiffhLbxqKdw6qWl4xv5JfhTdWGU1qpPAPFG3v_utfrSvAhg-eJtvmzUpyhx0-1HrvHEPxCQTj_53grAja7VVP1TrTEw4EXiNtC-Q8N3p7WRGj-oEIKP0SnX8mXQxYzhoP802W5pKyTc8AcK5QNyVJ_GbxGpQLIsmVjKyVd8nHheAitAaMYcZgwEK" alt="Video thumbnail 1" class="w-full h-full object-cover" data-stitch-original-src="03d37857145bb52c===../../images/live_stream_bg.jpg">
+            <div class="absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-black/70 to-transparent flex items-end p-1.5 pointer-events-none">
+              <span class="inline-flex items-center gap-0.5 text-light-on-primary font-body text-body-sm tabular-nums">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">play_arrow</span>
+                <span data-design-text-token="body-sm">4,283</span>
+              </span>
+            </div>
           </div>
-          <span class="material-symbols-outlined text-[16px] text-light-on-surface-variant" aria-hidden="true">close</span>
-        </div>
 
-        <!-- Empty Posts State / Photo Upload Button -->
-        <section aria-label="Upload prompt" class="flex flex-col items-center justify-center text-center gap-gutter-sm px-page-margin py-section">
-          <span class="material-symbols-outlined text-[40px] text-light-on-surface-variant" aria-hidden="true">photo_library</span>
-          <p class="font-title text-title-sm text-light-on-surface max-w-[230px] text-balance" data-design-text-token="title-sm">
-            What are some good photos you&#39;ve taken recently?
-          </p>
-          <button id="main-upload-btn" type="button" class="rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-gutter-xs font-label text-label-lg hover:bg-light-primary-container active:scale-95 transition-colors duration-state-change">
-            <span data-design-text-token="label-lg">Upload</span>
-          </button>
+          <div class="video-tile relative aspect-[3/4] bg-dark-surface overflow-hidden cursor-pointer" data-views="6,196">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAnO0wBe_E2Tqehiz-xaj5tN01Fd2P7Fg_AOmtZQuk0IC-OH6P9tSChL4ozJBwEMS7XE2cIN625pwD1xIgRDpUdiMpr0utsAJA12-LE-N6hkuERf5vlRyRchGGxUgmbesKYcCFd6bv8U3qwvJgdzw-E17j01U_9vtMafO7LAa7bw1wso6ejTcbW2bRBCQvtA_zc4tMK9cTPcMM9IK6Rd3_n-_8qql5jrxHWw2AwxccFJXwVau3r" alt="Video thumbnail 2" class="w-full h-full object-cover" data-stitch-original-src="d713fe4e73f5df7e===../../images/host_avatar.jpg">
+            <div class="absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-black/70 to-transparent flex items-end p-1.5 pointer-events-none">
+              <span class="inline-flex items-center gap-0.5 text-light-on-primary font-body text-body-sm tabular-nums">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">play_arrow</span>
+                <span data-design-text-token="body-sm">6,196</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="video-tile relative aspect-[3/4] bg-dark-surface overflow-hidden cursor-pointer" data-views="11.9K">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBXieCGckkpXWYNEmXAjCKusEzAgFpGIv8OqLl2y1UR4jLUe1tss_RGaOTecMVRiffhLbxqKdw6qWl4xv5JfhTdWGU1qpPAPFG3v_utfrSvAhg-eJtvmzUpyhx0-1HrvHEPxCQTj_53grAja7VVP1TrTEw4EXiNtC-Q8N3p7WRGj-oEIKP0SnX8mXQxYzhoP802W5pKyTc8AcK5QNyVJ_GbxGpQLIsmVjKyVd8nHheAitAaMYcZgwEK" alt="Video thumbnail 3" class="w-full h-full object-cover" data-stitch-original-src="03d37857145bb52c===../../images/live_stream_bg.jpg">
+            <div class="absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-black/70 to-transparent flex items-end p-1.5 pointer-events-none">
+              <span class="inline-flex items-center gap-0.5 text-light-on-primary font-body text-body-sm tabular-nums">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">play_arrow</span>
+                <span data-design-text-token="body-sm">11.9K</span>
+              </span>
+            </div>
+          </div>
         </section>
       </div>
 
@@ -303,7 +320,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <span class="font-label text-label-sm" data-design-text-token="label-sm">Friends</span>
         </button>
         <div class="flex items-center justify-center">
-          <button type="button" aria-label="Create" class="w-11 h-7 rounded-sm bg-dark-surface text-dark-on-surface border-x-2 border-brand-rose flex items-center justify-center">
+          <button id="nav-create-video-btn" type="button" aria-label="Upload video" class="w-11 h-7 rounded-sm bg-dark-surface text-dark-on-surface border-x-2 border-brand-rose flex items-center justify-center active:scale-95 transition-transform">
             <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
           </button>
         </div>
@@ -413,15 +430,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </section>
       </div>
 
-      <!-- Bottom Educational Badge -->
+      <!-- Bottom Trust Badge -->
       <footer class="relative z-10 flex flex-col items-center gap-gutter-xs p-page-margin pb-gutter-lg text-center">
         <div class="inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant px-gutter-sm py-gutter-xs">
           <span class="material-symbols-outlined text-[14px] text-light-secondary" aria-hidden="true">verified_user</span>
-          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Secured by TikTok ·</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Secured by TikTok</span>
         </div>
-        <p class="font-body text-body-sm text-light-on-surface-variant max-w-xs text-pretty" data-design-text-token="body-sm">
-          Wallet is not a financial product. Details shown are for information   purposes only.
-        </p>
       </footer>
     </div>
 
@@ -601,12 +615,28 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <!-- Photo Upload Row -->
         <div class="flex items-center justify-between gap-gutter-sm rounded-sm bg-light-surface-container-low border border-light-outline-variant p-gutter-xs">
           <div class="flex items-center gap-gutter-sm">
-            <img id="modal-avatar-preview" src="https://lh3.googleusercontent.com/aida/ALJJyrDQDmrcwtSGUNxaXSDUAHT2MjrwXoTzhDGQvyWSpBNM9DZfM1NDFd8CJdWQQpb7CvbN2Jsbsoj9CzumphzY5cdcCrBDlh8fV4k409AUHNxDyqrGkTDYLqlSloCAd230KV9YyptDXRvbPOlB4t5Jdclu-d7zROGoQOVX1nnsttfT_MBY36hzn4jntuvWqT7DmzsVSdtFkAhChpqXz1ku-Hg65WvPR7AZRrtPkHy2RNmVWQiod5vk" alt="Current avatar" class="w-10 h-10 rounded-full object-cover border border-light-outline-variant" data-stitch-original-src="8696076de70c0206===../../images/host_avatar.jpg">
+            <img id="modal-avatar-preview" src="https://lh3.googleusercontent.com/aida/ALJJyrAnO0wBe_E2Tqehiz-xaj5tN01Fd2P7Fg_AOmtZQuk0IC-OH6P9tSChL4ozJBwEMS7XE2cIN625pwD1xIgRDpUdiMpr0utsAJA12-LE-N6hkuERf5vlRyRchGGxUgmbesKYcCFd6bv8U3qwvJgdzw-E17j01U_9vtMafO7LAa7bw1wso6ejTcbW2bRBCQvtA_zc4tMK9cTPcMM9IK6Rd3_n-_8qql5jrxHWw2AwxccFJXwVau3r" alt="Current avatar" class="w-10 h-10 rounded-full object-cover border border-light-outline-variant" data-stitch-original-src="d713fe4e73f5df7e===../../images/host_avatar.jpg">
             <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Profile Photo</span>
           </div>
           <button id="modal-upload-photo-btn" type="button" class="rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant px-gutter-sm py-1 font-label text-label-sm hover:bg-light-surface-container-high">
             <span data-design-text-token="label-sm">Upload Photo</span>
           </button>
+        </div>
+
+        <!-- Grid Video Upload Row -->
+        <div class="flex items-center justify-between gap-gutter-xs rounded-sm bg-light-surface-container-low border border-light-outline-variant p-gutter-xs">
+          <div class="flex items-center gap-gutter-xs flex-1 min-w-0">
+            <label for="input-video-views" class="font-label text-label-sm text-light-on-surface shrink-0" data-design-text-token="label-sm">Video Views</label>
+            <input id="input-video-views" type="text" value="12.4K" class="w-20 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant px-gutter-xs py-1 font-mono text-body-sm tabular-nums">
+          </div>
+          <div class="flex items-center gap-gutter-xs shrink-0">
+            <button id="modal-upload-video-btn" type="button" class="rounded-full bg-light-primary text-light-on-primary px-gutter-sm py-1 font-label text-label-sm hover:bg-light-primary-container">
+              <span data-design-text-token="label-sm">+ Add Video</span>
+            </button>
+            <button id="clear-videos-btn" type="button" class="rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant px-gutter-xs py-1 font-label text-label-sm hover:bg-light-surface-container-high">
+              <span data-design-text-token="label-sm">Clear</span>
+            </button>
+          </div>
         </div>
 
         <!-- Name & Username -->
@@ -687,6 +717,33 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span class="material-symbols-outlined text-[16px]" aria-hidden="true">install_mobile</span>
             <span data-design-text-token="label-sm">Install App</span>
           </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TIKTOK FULL-SCREEN SWIPE VIDEO PLAYER MODAL               -->
+    <!-- ========================================================= -->
+    <section id="video-player-modal" role="dialog" aria-modal="true" aria-label="TikTok video player" hidden class="absolute inset-0 z-40 bg-dark-surface-container-lowest text-dark-on-surface flex flex-col overflow-hidden select-none">
+      <!-- Top Overlay Bar (Back button only — no search, no delete) -->
+      <header class="absolute inset-x-0 top-0 z-20 flex items-center justify-between px-page-margin pt-gutter-md pb-gutter-sm pointer-events-none">
+        <button id="close-video-player-btn" type="button" aria-label="Back to profile" class="w-9 h-9 rounded-full bg-black/30 text-dark-on-surface flex items-center justify-center active:scale-95 pointer-events-auto">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+        </button>
+      </header>
+
+      <!-- Native Smooth Scroll-Snap Vertical Feed -->
+      <div id="player-feed-track" class="flex-1 w-full h-full overflow-y-scroll snap-y snap-mandatory no-scrollbar"></div>
+
+      <!-- Bottom Add Comment Bar -->
+      <div class="relative z-20 px-page-margin pb-gutter-md pt-gutter-xs bg-black/85">
+        <div class="flex items-center justify-between gap-gutter-sm rounded-full bg-dark-surface-container/80 px-gutter-md py-gutter-xs">
+          <input id="player-comment-input" type="text" placeholder="Add comment..." class="flex-1 bg-transparent border-0 p-0 font-body text-body-md text-dark-on-surface placeholder:text-dark-on-surface-variant focus:ring-0">
+          <div class="flex items-center gap-gutter-sm text-dark-on-surface-variant shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">image</span>
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">mood</span>
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">alternate_email</span>
+          </div>
         </div>
       </div>
     </section>
@@ -792,12 +849,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         }, 2500);
       });
 
-      // Photo Upload Triggers (Avatar, Upload button, or Modal Upload button)
+      // Photo Upload Triggers (Avatar or Modal Upload button)
       function triggerPhotoUpload() {
         photoInput.click();
       }
       document.getElementById('avatar-upload-trigger').addEventListener('click', triggerPhotoUpload);
-      document.getElementById('main-upload-btn').addEventListener('click', triggerPhotoUpload);
       document.getElementById('modal-upload-photo-btn').addEventListener('click', triggerPhotoUpload);
 
       photoInput.addEventListener('change', function () {
@@ -810,6 +866,279 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           modalAvatarPreview.src = dataUrl;
         };
         reader.readAsDataURL(file);
+      });
+
+      // 3-Column Video Grid Upload & Native Scroll-Snap Video Player
+      var videoGrid = document.getElementById('profile-video-grid');
+      var videoInput = document.getElementById('video-upload-input');
+      var videoPlayerModal = document.getElementById('video-player-modal');
+      var playerFeedTrack = document.getElementById('player-feed-track');
+      var playerCommentInput = document.getElementById('player-comment-input');
+      var feedObserver = null;
+
+      function getAllTiles() {
+        return Array.prototype.slice.call(videoGrid.querySelectorAll('.video-tile'));
+      }
+
+      function createSlideForTile(tile) {
+        var slide = document.createElement('div');
+        slide.className = 'relative w-full h-full shrink-0 snap-start snap-always overflow-hidden flex flex-col justify-end bg-black';
+
+        var tileVideo = tile.querySelector('video');
+        var tileImg = tile.querySelector('img');
+        var mediaEl = null;
+
+        if (tileVideo) {
+          mediaEl = document.createElement('video');
+          mediaEl.src = tileVideo.src;
+          mediaEl.loop = true;
+          mediaEl.playsInline = true;
+          mediaEl.preload = 'metadata';
+          mediaEl.className = 'absolute inset-0 w-full h-full object-cover';
+        } else if (tileImg) {
+          mediaEl = document.createElement('img');
+          mediaEl.src = tileImg.src;
+          mediaEl.alt = tileImg.alt || 'Video preview';
+          mediaEl.className = 'absolute inset-0 w-full h-full object-cover';
+        }
+
+        if (mediaEl) {
+          slide.appendChild(mediaEl);
+        }
+
+        // Top & bottom subtle gradients
+        var topGrad = document.createElement('div');
+        topGrad.className = 'pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-black/55 to-transparent';
+        slide.appendChild(topGrad);
+
+        var bottomGrad = document.createElement('div');
+        bottomGrad.className = 'pointer-events-none absolute inset-x-0 bottom-0 h-60 bg-gradient-to-t from-black/85 via-black/40 to-transparent';
+        slide.appendChild(bottomGrad);
+
+        // Center pause badge (shown when paused via tap)
+        var pauseBadge = document.createElement('div');
+        pauseBadge.setAttribute('hidden', '');
+        pauseBadge.className = 'pointer-events-none absolute inset-0 flex items-center justify-center z-10';
+        pauseBadge.innerHTML = '<div class="w-16 h-16 rounded-full bg-black/45 flex items-center justify-center text-white/90"><span class="material-symbols-outlined text-[40px]" style="font-variation-settings:\'FILL\' 1;">play_arrow</span></div>';
+        slide.appendChild(pauseBadge);
+
+        if (tileVideo && mediaEl) {
+          slide.addEventListener('click', function (e) {
+            if (e.target.closest('button')) return;
+            if (mediaEl.paused) {
+              mediaEl.play().catch(function () {});
+              pauseBadge.setAttribute('hidden', '');
+            } else {
+              mediaEl.pause();
+              pauseBadge.removeAttribute('hidden');
+            }
+          });
+        }
+
+        // Content overlay (bottom-left info + right-side action rail)
+        var overlay = document.createElement('div');
+        overlay.className = 'relative z-10 flex items-end justify-between gap-gutter-md px-page-margin pb-gutter-md';
+
+        var viewsText = tile.getAttribute('data-views') || '0';
+        var creatorDisplayName = (nameEl && nameEl.textContent) ? nameEl.textContent : 'Akbar Ali';
+        var avatarSrc = (avatarImg && avatarImg.src) ? avatarImg.src : '';
+
+        var infoCol = document.createElement('div');
+        infoCol.className = 'flex-1 min-w-0 space-y-1.5 text-white';
+        infoCol.innerHTML =
+          '<p class="font-title text-title-md font-bold truncate">@' + creatorDisplayName.toLowerCase().replace(/\s+/g, '') + '</p>' +
+          '<p class="font-body text-body-md text-white/95 line-clamp-2">' + creatorDisplayName + ' • Official Creator Clip</p>' +
+          '<div class="flex items-center gap-1.5 font-label text-label-sm text-white/80">' +
+            '<span class="material-symbols-outlined text-[15px]" aria-hidden="true">music_note</span>' +
+            '<span class="truncate">Original sound - ' + creatorDisplayName + '</span>' +
+            '<span class="mx-1">·</span>' +
+            '<span class="tabular-nums">' + viewsText + ' views</span>' +
+          '</div>';
+
+        var actionRail = document.createElement('div');
+        actionRail.className = 'flex flex-col items-center gap-4 shrink-0 text-white';
+
+        // Creator avatar WITHOUT '+' badge
+        var avatarWrap = document.createElement('div');
+        avatarWrap.className = 'w-12 h-12 rounded-full border-2 border-white overflow-hidden shadow-md bg-dark-surface-container';
+        avatarWrap.innerHTML = '<img src="' + avatarSrc + '" alt="Creator" class="w-full h-full object-cover" />';
+        actionRail.appendChild(avatarWrap);
+
+        // Like button
+        var liked = false;
+        var likeBtn = document.createElement('button');
+        likeBtn.type = 'button';
+        likeBtn.className = 'flex flex-col items-center gap-0.5 active:scale-90 transition-transform';
+        likeBtn.innerHTML =
+          '<span class="material-symbols-outlined text-[32px] drop-shadow" style="font-variation-settings:\'FILL\' 1;">favorite</span>' +
+          '<span class="font-label text-label-sm font-semibold tabular-nums">821</span>';
+        var likeIcon = likeBtn.querySelector('.material-symbols-outlined');
+        var likeCount = likeBtn.querySelector('.tabular-nums');
+        likeBtn.addEventListener('click', function () {
+          liked = !liked;
+          likeIcon.classList.toggle('text-brand-rose', liked);
+          likeCount.textContent = liked ? '822' : '821';
+        });
+        actionRail.appendChild(likeBtn);
+
+        // Comment button
+        var commentBtn = document.createElement('button');
+        commentBtn.type = 'button';
+        commentBtn.className = 'flex flex-col items-center gap-0.5 active:scale-90 transition-transform';
+        commentBtn.innerHTML =
+          '<span class="material-symbols-outlined text-[30px] drop-shadow" style="font-variation-settings:\'FILL\' 1;">chat_bubble</span>' +
+          '<span class="font-label text-label-sm font-semibold tabular-nums">48</span>';
+        commentBtn.addEventListener('click', function () {
+          if (playerCommentInput) playerCommentInput.focus();
+        });
+        actionRail.appendChild(commentBtn);
+
+        // Bookmark / Save button
+        var saved = false;
+        var saveBtn = document.createElement('button');
+        saveBtn.type = 'button';
+        saveBtn.className = 'flex flex-col items-center gap-0.5 active:scale-90 transition-transform';
+        saveBtn.innerHTML =
+          '<span class="material-symbols-outlined text-[30px] drop-shadow" style="font-variation-settings:\'FILL\' 1;">bookmark</span>' +
+          '<span class="font-label text-label-sm font-semibold tabular-nums">161</span>';
+        var saveIcon = saveBtn.querySelector('.material-symbols-outlined');
+        var saveCount = saveBtn.querySelector('.tabular-nums');
+        saveBtn.addEventListener('click', function () {
+          saved = !saved;
+          saveIcon.classList.toggle('text-diamond-gold', saved);
+          saveCount.textContent = saved ? '162' : '161';
+        });
+        actionRail.appendChild(saveBtn);
+
+        // Share button
+        var shareBtn = document.createElement('button');
+        shareBtn.type = 'button';
+        shareBtn.className = 'flex flex-col items-center gap-0.5 active:scale-90 transition-transform';
+        shareBtn.innerHTML =
+          '<span class="material-symbols-outlined text-[30px] drop-shadow">share</span>' +
+          '<span class="font-label text-label-sm font-semibold tabular-nums">19</span>';
+        actionRail.appendChild(shareBtn);
+
+        // Spinning disc
+        var disc = document.createElement('div');
+        disc.className = 'w-10 h-10 rounded-full border-[6px] border-dark-surface-container bg-black overflow-hidden animate-spin';
+        disc.style.animationDuration = '5s';
+        disc.innerHTML = '<img src="' + avatarSrc + '" alt="" class="w-full h-full object-cover" />';
+        actionRail.appendChild(disc);
+
+        overlay.appendChild(infoCol);
+        overlay.appendChild(actionRail);
+        slide.appendChild(overlay);
+
+        slide._videoEl = tileVideo ? mediaEl : null;
+        slide._pauseBadge = pauseBadge;
+        return slide;
+      }
+
+      function openVideoTile(tile) {
+        if (feedObserver) {
+          feedObserver.disconnect();
+          feedObserver = null;
+        }
+        playerFeedTrack.innerHTML = '';
+
+        var tiles = getAllTiles();
+        var targetSlide = null;
+
+        tiles.forEach(function (t) {
+          var slide = createSlideForTile(t);
+          if (t === tile) targetSlide = slide;
+          playerFeedTrack.appendChild(slide);
+        });
+
+        videoPlayerModal.removeAttribute('hidden');
+
+        if (targetSlide) {
+          targetSlide.scrollIntoView({ behavior: 'auto' });
+          if (targetSlide._videoEl) {
+            targetSlide._videoEl.currentTime = 0;
+            targetSlide._videoEl.play().catch(function () {});
+            targetSlide._pauseBadge.setAttribute('hidden', '');
+          }
+        }
+
+        if ('IntersectionObserver' in window) {
+          feedObserver = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              var slide = entry.target;
+              var vid = slide._videoEl;
+              if (!vid) return;
+              if (entry.isIntersecting && entry.intersectionRatio >= 0.65) {
+                vid.play().catch(function () {});
+                if (slide._pauseBadge) slide._pauseBadge.setAttribute('hidden', '');
+              } else {
+                vid.pause();
+              }
+            });
+          }, { root: playerFeedTrack, threshold: 0.65 });
+
+          Array.prototype.slice.call(playerFeedTrack.children).forEach(function (slide) {
+            feedObserver.observe(slide);
+          });
+        }
+      }
+
+      function closeVideoPlayer() {
+        if (feedObserver) {
+          feedObserver.disconnect();
+          feedObserver = null;
+        }
+        Array.prototype.slice.call(playerFeedTrack.querySelectorAll('video')).forEach(function (v) {
+          v.pause();
+          v.removeAttribute('src');
+        });
+        playerFeedTrack.innerHTML = '';
+        videoPlayerModal.setAttribute('hidden', '');
+      }
+
+      videoGrid.addEventListener('click', function (e) {
+        var tile = e.target.closest('.video-tile');
+        if (tile) openVideoTile(tile);
+      });
+
+      document.getElementById('close-video-player-btn').addEventListener('click', closeVideoPlayer);
+
+      function triggerVideoUpload() {
+        videoInput.value = '';
+        videoInput.click();
+      }
+      document.getElementById('nav-create-video-btn').addEventListener('click', triggerVideoUpload);
+      document.getElementById('modal-upload-video-btn').addEventListener('click', triggerVideoUpload);
+
+      document.getElementById('clear-videos-btn').addEventListener('click', function () {
+        videoGrid.innerHTML = '';
+      });
+
+      videoInput.addEventListener('change', function () {
+        var files = videoInput.files;
+        if (!files || !files.length) return;
+        var customViews = (document.getElementById('input-video-views').value || '').trim() || '12.4K';
+        for (var i = 0; i < files.length; i++) {
+          var file = files[i];
+          var url = URL.createObjectURL(file);
+          var tile = document.createElement('div');
+          tile.className = 'video-tile relative aspect-[3/4] bg-dark-surface overflow-hidden cursor-pointer';
+          tile.setAttribute('data-views', customViews);
+
+          var mediaHtml = file.type && file.type.indexOf('video/') === 0
+            ? '<video src="' + url + '" muted playsinline preload="metadata" class="w-full h-full object-cover"></video>'
+            : '<img src="' + url + '" alt="Uploaded video" class="w-full h-full object-cover" />';
+
+          tile.innerHTML = mediaHtml +
+            '<div class="absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-black/70 to-transparent flex items-end p-1.5 pointer-events-none">' +
+              '<span class="inline-flex items-center gap-0.5 text-light-on-primary font-body text-body-sm tabular-nums">' +
+                '<span class="material-symbols-outlined text-[15px]" aria-hidden="true">play_arrow</span>' +
+                '<span data-design-text-token="body-sm">' + customViews + '</span>' +
+              '</span>' +
+            '</div>';
+
+          videoGrid.insertBefore(tile, videoGrid.firstChild);
+        }
       });
 
       // Drawer & View Navigation
